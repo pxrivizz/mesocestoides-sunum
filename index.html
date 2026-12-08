@@ -3,237 +3,154 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="robots" content="noindex, nofollow" />
 <title>Bilgilendirme</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-
-  :root {
-    --bg-deep: #060E1A;
-    --navy: #0B192C;
-    --navy-card: #12243E;
-    --gold: #D4AF37;
-    --gold-soft: #F3E5AB;
-    --ruby: #9E1B32;
-    --ruby-bright: #E11D48;
-    --text: #F1F5F9;
-    --muted: #94A3B8;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  html, body {
-    width: 100%;
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
     min-height: 100vh;
     min-height: 100dvh;
-    background: radial-gradient(circle at 50% 25%, #162E52 0%, var(--bg-deep) 70%);
-    color: var(--text);
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     display: flex;
     align-items: center;
     justify-content: center;
+    background: radial-gradient(circle at 50% 20%, #162944 0%, #09121e 70%);
+    color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     padding: 20px;
-    -webkit-font-smoothing: antialiased;
   }
-
   .card {
     width: 100%;
-    max-width: 640px;
-    background: rgba(18, 36, 62, 0.92);
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(212, 175, 55, 0.38);
-    border-radius: 18px;
-    padding: 36px 32px;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, var(--navy), var(--gold), var(--ruby));
-  }
-
-  .message-box {
-    font-size: clamp(1.05rem, 2.2vw, 1.22rem);
-    line-height: 1.72;
-    color: var(--text);
-    font-weight: 500;
-    background: rgba(6, 14, 26, 0.55);
-    border-left: 4px solid var(--gold);
-    padding: 22px 22px;
-    border-radius: 12px;
-    margin-bottom: 26px;
-  }
-
-  .actions {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .btn {
-    width: 100%;
-    padding: 15px 22px;
-    border-radius: 12px;
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    border: 1px solid transparent;
-    text-align: center;
-  }
-
-  .btn-primary {
-    background: linear-gradient(135deg, #D4AF37 0%, #B59024 100%);
-    color: #0B192C;
-    box-shadow: 0 8px 22px rgba(212, 175, 55, 0.25);
-  }
-
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 26px rgba(212, 175, 55, 0.38);
-  }
-
-  .confirm-panel {
-    display: none;
-    margin-top: 6px;
-    padding: 20px;
-    border-radius: 14px;
-    background: rgba(11, 25, 44, 0.85);
+    max-width: 620px;
+    background: rgba(17, 31, 51, 0.92);
     border: 1px solid rgba(212, 175, 55, 0.35);
-    animation: fadeIn 0.28s ease both;
+    border-radius: 18px;
+    padding: 32px 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
   }
-
-  .confirm-panel.show {
-    display: block;
+  .msg-text {
+    font-size: 1.12rem;
+    line-height: 1.7;
+    color: #f1f5f9;
+    margin-bottom: 26px;
+    letter-spacing: 0.01em;
   }
-
-  .confirm-title {
-    font-size: 0.92rem;
-    color: var(--gold-soft);
-    font-weight: 600;
-    margin-bottom: 14px;
-    text-align: center;
-  }
-
-  .choice-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
     gap: 12px;
   }
-
-  .btn-accept {
-    background: #0F766E;
-    color: #FFFFFF;
-    border-color: rgba(255, 255, 255, 0.2);
+  button {
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 600;
+    padding: 13px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s ease, opacity 0.15s ease;
   }
-
-  .btn-accept:hover {
-    background: #115E59;
-    transform: translateY(-1px);
+  button:active { transform: scale(0.98); }
+  .btn-primary {
+    background: #d4af37;
+    color: #0b192c;
+    flex: 1;
   }
-
-  .btn-reject {
-    background: rgba(158, 27, 50, 0.25);
-    color: #FDA4AF;
-    border-color: rgba(225, 29, 72, 0.45);
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+    border: 1px solid rgba(255, 255, 255, 0.18);
   }
-
-  .btn-reject:hover {
-    background: rgba(158, 27, 50, 0.45);
-    color: #FFFFFF;
-  }
-
-  .reject-msg {
+  .confirm-box {
     display: none;
-    margin-top: 18px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    animation: fadeIn 0.25s ease;
+  }
+  .confirm-box.open { display: block; }
+  .check-label {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #fde68a;
+    cursor: pointer;
+    margin-bottom: 18px;
+    user-select: none;
+  }
+  .check-label input {
+    width: 20px;
+    height: 20px;
+    accent-color: #d4af37;
+    cursor: pointer;
+  }
+  .reject-banner {
+    display: none;
+    margin-top: 22px;
     padding: 18px 20px;
     border-radius: 12px;
-    background: linear-gradient(135deg, rgba(158, 27, 50, 0.95), rgba(110, 14, 32, 0.95));
-    border: 1px solid #FDA4AF;
-    color: #FFFFFF;
-    font-size: 1.25rem;
+    background: rgba(158, 27, 50, 0.25);
+    border: 1px solid #e11d48;
+    color: #fda4af;
+    font-size: 1.2rem;
     font-weight: 700;
     text-align: center;
-    letter-spacing: 0.01em;
-    animation: fadeIn 0.25s ease both;
+    animation: fadeIn 0.2s ease;
   }
-
-  .reject-msg.show {
-    display: block;
-  }
-
+  .reject-banner.show { display: block; }
   @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(8px); }
+    from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
-  }
-
-  @media (max-width: 520px) {
-    .card {
-      padding: 26px 20px;
-    }
-    .choice-grid {
-      grid-template-columns: 1fr;
-    }
   }
 </style>
 </head>
 <body>
+  <main class="card">
+    <p class="msg-text">
+      Madem bundan sonra her seferinde her şeyime sinirleneceksin, madem olan hiçbir şeye katlanamayacaksın, madem sanki sadece kendi şeylerin bu kadar önemliymiş gibi davranacaksın o zaman kendi şeylerini buyur git kendin yap. Her şeyini üstten görmeye devam et sanki sadece sana özelmiş gibi olanlar.
+    </p>
 
-<main class="card">
-  <div class="message-box">
-    Madem bundan sonra her seferinde her şeyime sinirleneceksin, madem olan hiçbir şeye katlanamayacaksın, madem sanki sadece kendi şeylerin bu kadar önemliymiş gibi davranacaksın o zaman kendi şeylerini buyur git kendin yap. Her şeyini üstten görmeye devam et sanki sadece sana özelmiş gibi olanlar.
-  </div>
+    <div class="btn-row" id="step1">
+      <button type="button" class="btn-primary" onclick="openConfirm()">Evet, bunları yapıyorum</button>
+      <button type="button" class="btn-ghost" onclick="showReject()">Hayır</button>
+    </div>
 
-  <div class="actions">
-    <button type="button" class="btn btn-primary" id="btn-step1" onclick="openConfirm()">
-      Evet, bunları yapıyorum
-    </button>
-
-    <div class="confirm-panel" id="confirm-panel">
-      <div class="confirm-title">Devam etmek için seçim yapın:</div>
-      <div class="choice-grid">
-        <button type="button" class="btn btn-accept" id="btn-accept" onclick="handleAccept()">
-          Okudum, kabul ediyorum
-        </button>
-        <button type="button" class="btn btn-reject" id="btn-reject" onclick="handleReject()">
-          Kabul etmiyorum
-        </button>
+    <div class="confirm-box" id="confirmBox">
+      <label class="check-label">
+        <input type="checkbox" id="acceptCheck" onchange="hideReject()" />
+        <span>Okudum, kabul ediyorum</span>
+      </label>
+      <div class="btn-row">
+        <button type="button" class="btn-primary" onclick="proceed()">Devam Et</button>
+        <button type="button" class="btn-ghost" onclick="showReject()">Kabul etmiyorum</button>
       </div>
     </div>
 
-    <div class="reject-msg" id="reject-msg">
-      başını alırsın zeynep
-    </div>
-  </div>
-</main>
+    <div class="reject-banner" id="rejectMsg">başını alırsın zeynep</div>
+  </main>
 
-<script>
-  function openConfirm() {
-    document.getElementById('confirm-panel').classList.add('show');
-    document.getElementById('reject-msg').classList.remove('show');
-  }
-
-  function handleAccept() {
-    window.location.href = './sunum.html';
-  }
-
-  function handleReject() {
-    document.getElementById('reject-msg').classList.add('show');
-  }
-</script>
-
+  <script>
+    function openConfirm() {
+      document.getElementById('rejectMsg').classList.remove('show');
+      document.getElementById('confirmBox').classList.add('open');
+    }
+    function hideReject() {
+      if (document.getElementById('acceptCheck').checked) {
+        document.getElementById('rejectMsg').classList.remove('show');
+      }
+    }
+    function showReject() {
+      document.getElementById('acceptCheck').checked = false;
+      document.getElementById('rejectMsg').classList.add('show');
+    }
+    function proceed() {
+      if (document.getElementById('acceptCheck').checked) {
+        window.location.href = './sunum.html';
+      } else {
+        showReject();
+      }
+    }
+  </script>
 </body>
 </html>
